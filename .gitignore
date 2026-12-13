@@ -9,3 +9,5 @@ docs/
 build_*pdf.py
 build_handbook*.py
 handbook_extra_en.py
+
+.vscode/
