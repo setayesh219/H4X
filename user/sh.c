@@ -83,6 +83,9 @@ static void help(void) {
   uputs("  mkdir notes\n");
   uputs("  cd notes\n");
   uputs("  cd ..\n\n");
+  //اضافه شد
+  uputs("  getppid         print parent process ID\n");
+  //----------------------------------------------------
 }
 
 static void history(void) {
@@ -184,6 +187,15 @@ void sh_main(void) {
     else if (!ustrcmp(argv[0], "rm")) {
       if (argc < 2) uputs("usage: rm PATH\n"); else cmd_rm(argv[1]);
     } else if (!ustrcmp(argv[0], "ps")) cmd_ps();
+//اضافه شد
+    else if (!ustrcmp(argv[0], "getppid")) {
+  int ppid = getppid();
+  if (ppid < 0)
+    uputs("getppid: failed to get parent PID\n");
+  else
+    uprintf("%d\n", ppid);
+}
+//--------------------------------------------
     else if (!ustrcmp(argv[0], "sleep")) {
       if (argc < 2) {
         uputs("usage: sleep TICKS\n");
